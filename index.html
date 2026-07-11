@@ -102,3 +102,359 @@
         .btn-group {
             display: flex;
             justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            margin-left: 40%;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .btn-submit {
+            background-color: #2e7d32;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #1b5e20;
+        }
+
+        .btn-reset {
+            background-color: #d32f2f;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background-color: #c62828;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn-back {
+            background-color: #757575;
+            color: white;
+        }
+
+        .btn-back:hover {
+            background-color: #616161;
+        }
+
+        .btn-print {
+            background-color: #0288d1;
+            color: white;
+        }
+
+        .btn-print:hover {
+            background-color: #0277bd;
+        }
+
+        /* Error Message */
+        .error-msg {
+            color: #d32f2f;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+            display: none;
+        }
+
+        /* Result Report Card Styling */
+        #resultView {
+            display: none;
+            padding: 30px;
+        }
+
+        .student-info-table, .marks-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .student-info-table td {
+            padding: 6px 10px;
+        }
+
+        .student-info-table td.title {
+            font-weight: bold;
+            width: 25%;
+        }
+
+        .marks-table th, .marks-table td {
+            border: 1px solid #ccc;
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        .marks-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        .result-status {
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 15px;
+            text-align: right;
+        }
+
+        .pass { color: #2e7d32; }
+        .fail { color: #d32f2f; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 12px;
+            color: #777;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 15px;
+            padding-bottom: 20px;
+        }
+
+        .note {
+            color: #777;
+            font-size: 12px;
+            margin-top: 15px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* PRINT STYLING - Hides buttons and cleans layout during printing */
+        @media print {
+            body {
+                background-color: #ffffff;
+            }
+            header, footer, .action-buttons, .note, .panel-heading {
+                display: none !important;
+            }
+            .container {
+                border: none;
+                box-shadow: none;
+                margin: 0;
+                max-width: 100%;
+            }
+            #resultView {
+                padding: 0;
+            }
+            .marks-table th {
+                background-color: #f2f2f2 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Central Board of Secondary Education</h1>
+            <h2>Senior School Certificate Examination (Class XII) Results 2026</h2>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="panel-heading" id="panelTitle">
+            Enter your Examination Details
+        </div>
+        
+        <form id="resultForm" onsubmit="return checkResult(event)">
+            <div class="form-group">
+                <label for="rollNo">Enter Roll Number:</label>
+                <input type="text" id="rollNo" required>
+            </div>
+
+            <div class="form-group">
+                <label for="schoolNo">Enter School No:</label>
+                <input type="text" id="schoolNo" required>
+            </div>
+
+            <div class="form-group">
+                <label for="admitCard">Enter Admit Card ID:</label>
+                <input type="text" id="admitCard" required style="text-transform: uppercase;">
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn btn-submit">Submit</button>
+                <button type="reset" class="btn btn-reset" onclick="hideError()">Reset</button>
+            </div>
+
+            <div id="errorMsg" class="error-msg">Incorrect details entered. Please try again.</div>
+            
+            <p class="note">Testing Credentials -> Roll: 32636490, School: 55001, Admit Card: GR2026</p>
+        </form>
+
+        <div id="resultView">
+            <div style="text-align: center; margin-bottom: 20px; border-bottom: 2px solid #0d47a1; padding-bottom: 10px;">
+                <h2 style="color: #0d47a1; font-size: 20px;">CENTRAL BOARD OF SECONDARY EDUCATION</h2>
+                <p style="font-size: 13px; color: #555; margin-top: 5px; font-weight: bold;">Senior School Certificate Examination (Class XII) Results 2026</p>
+            </div>
+
+            <table class="student-info-table">
+                <tr>
+                    <td class="title">Roll No:</td>
+                    <td id="resRoll"></td>
+                    <td class="title">Candidate Name:</td>
+                    <td id="resName" style="font-weight: bold;"></td>
+                </tr>
+                <tr>
+                    <td class="title">Mother's Name:</td>
+                    <td id="resMother"></td>
+                    <td class="title">Father's Name:</td>
+                    <td id="resFather"></td>
+                </tr>
+                <tr>
+                    <td class="title">School Name:</td>
+                    <td id="resSchool" colspan="3"></td>
+                </tr>
+            </table>
+
+            <table class="marks-table">
+                <thead>
+                    <tr>
+                        <th style="width: 15%;">Sub Code</th>
+                        <th style="width: 40%;">Subject Name</th>
+                        <th style="width: 15%;">Theory</th>
+                        <th style="width: 15%;">Practical/IA</th>
+                        <th style="width: 15%;">Total Marks</th>
+                    </tr>
+                </thead>
+                <tbody id="marksBody">
+                    </tbody>
+            </table>
+
+            <div class="result-status" id="resStatus"></div>
+
+            <div class="action-buttons">
+                <button class="btn btn-back" onclick="goBack()">Back to Search</button>
+                <button class="btn btn-print" onclick="window.print()">Print Result</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Hosted by National Informatics Centre (NIC) <br>
+        Disclaimer: Neither NIC nor CBSE is responsible for any inadvertent error that may have crept in the results being published on NET.
+    </footer>
+
+    <script>
+        // Updated Database with PDF Details
+        const studentDatabase = {
+            "32636490": {
+                schoolNo: "55001",
+                admitCard: "GR2026",
+                name: "ASHUTOSH RAJPOOT",
+                mother: "ANUSUIYA DEVI",
+                father: "RAVI KUMAR",
+                schoolName: "THE GRAMODAYA INTNL COLLEGE MAURANIPUR, JHANSI UP",
+                subjects: [
+                    { code: "301", name: "ENGLISH CORE", theory: 55, practical: 16 },
+                    { code: "041", name: "MATHEMATICS", theory: 57, practical: 19 },
+                    { code: "042", name: "PHYSICS", theory: 38, practical: 30 },
+                    { code: "043", name: "CHEMISTRY", theory: 35, practical: 29 },
+                    { code: "048", name: "PHYSICAL EDUCATION", theory: 51, practical: 30 }
+                ],
+                status: "PASS"
+            },
+            "261001": {
+                schoolNo: "55001",
+                admitCard: "AB12345",
+                name: "ASHEESH RAJPUT",
+                mother: "MITHLESH RAJPUT",
+                father: "RAMESH KUMAR RAJPUT",
+                schoolName: "IIT NEET GUIDE ACADEMY, JHANSI U.P.",
+                subjects: [
+                    { code: "301", name: "ENGLISH CORE", theory: 72, practical: 19 },
+                    { code: "042", name: "PHYSICS", theory: 68, practical: 29 },
+                    { code: "043", name: "CHEMISTRY", theory: 65, practical: 30 },
+                    { code: "041", name: "MATHEMATICS", theory: 78, practical: 19 },
+                    { code: "048", name: "PHYSICAL EDUCATION", theory: 66, practical: 28 }
+                ],
+                status: "PASS"
+            }
+        };
+
+        function checkResult(event) {
+            event.preventDefault();
+            
+            const roll = document.getElementById('rollNo').value.trim();
+            const errorBlock = document.getElementById('errorMsg');
+
+            if (studentDatabase[roll]) {
+                errorBlock.style.display = 'none';
+                showStudentResult(studentDatabase[roll], roll);
+            } else {
+                errorBlock.style.display = 'block';
+            }
+        }
+
+        function showStudentResult(student, roll) {
+            document.getElementById('resultForm').style.display = 'none';
+            document.getElementById('resultView').style.display = 'block';
+            document.getElementById('panelTitle').innerText = 'Senior School Certificate Examination (Class XII) Results 2026';
+
+            document.getElementById('resRoll').innerText = roll;
+            document.getElementById('resName').innerText = student.name;
+            document.getElementById('resMother').innerText = student.mother;
+            document.getElementById('resFather').innerText = student.father;
+            document.getElementById('resSchool').innerText = student.schoolName;
+
+            const tbody = document.getElementById('marksBody');
+            tbody.innerHTML = ''; 
+            
+            student.subjects.forEach(sub => {
+                const total = sub.theory + sub.practical;
+                const row = `<tr>
+                    <td>${sub.code}</td>
+                    <td>${sub.name}</td>
+                    <td>${sub.theory}</td>
+                    <td>${sub.practical}</td>
+                    <td style="font-weight: bold;">${total}</td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+
+            const statusEl = document.getElementById('resStatus');
+            statusEl.innerText = `Result: ${student.status}`;
+            statusEl.className = `result-status ${student.status.toLowerCase()}`;
+        }
+
+        function goBack() {
+            document.getElementById('resultView').style.display = 'none';
+            document.getElementById('resultForm').style.display = 'block';
+            document.getElementById('panelTitle').innerText = 'Enter your Examination Details';
+            document.getElementById('resultForm').reset();
+        }
+
+        function hideError() {
+            document.getElementById('errorMsg').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
+DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    Hello, World!
+  </h1>
+</body>
+</html>
